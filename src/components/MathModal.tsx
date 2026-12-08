@@ -6,6 +6,7 @@ import { DiamondIcon } from './DiamondIcon';
 
 interface MathModalProps {
   question: MathQuestion;
+  playerName: string;
   t: Translations;
   onAnswerSubmitted: (isCorrect: boolean) => void;
   onContinue: () => void;
@@ -16,6 +17,7 @@ const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
 export const MathModal: React.FC<MathModalProps> = ({
   question,
+  playerName,
   t,
   onAnswerSubmitted,
   onContinue,
@@ -77,6 +79,9 @@ export const MathModal: React.FC<MathModalProps> = ({
   // Support keyboard shortcuts (1-4 to pick an answer, Enter/Space to continue)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+        return;
+      }
       if (!isLocked) {
         const index = ['1', '2', '3', '4'].indexOf(e.key);
         if (index !== -1 && question.options[index] !== undefined) {
@@ -115,8 +120,8 @@ export const MathModal: React.FC<MathModalProps> = ({
             <DiamondIcon className="w-13 h-13" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold tracking-wide text-sky-100">
-              {t.operations[question.operation]} · {t.challengeSuffix}
+            <p className="text-xs font-bold tracking-wide text-sky-100 truncate">
+              {playerName} · {t.operations[question.operation]} · {t.challengeSuffix}
             </p>
             <h2
               id="math-modal-title"

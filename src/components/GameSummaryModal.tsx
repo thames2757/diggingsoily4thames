@@ -1,10 +1,11 @@
 import React from 'react';
-import { RotateCcw, Trophy } from 'lucide-react';
+import { LogOut, RotateCcw, Trophy } from 'lucide-react';
 import { Translations } from '../i18n/translations';
 import { DifficultyLevel } from '../types/game';
 import { DiamondIcon } from './DiamondIcon';
 
 interface GameSummaryModalProps {
+  playerName: string;
   level: DifficultyLevel;
   score: number;
   diamondsFound: number;
@@ -14,9 +15,11 @@ interface GameSummaryModalProps {
   totalBlocks: number;
   t: Translations;
   onRestart: (nextLevel?: DifficultyLevel) => void;
+  onExit: () => void;
 }
 
 export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
+  playerName,
   level,
   score,
   diamondsFound,
@@ -26,6 +29,7 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
   totalBlocks,
   t,
   onRestart,
+  onExit,
 }) => {
   const totalAnswered = correctCount + incorrectCount;
   const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
@@ -59,7 +63,13 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
           >
             {t.allSoilDug}
           </h2>
-          <p className="text-base font-bold text-amber-950 mt-1">{encouragement}</p>
+          <p
+            className="text-base sm:text-lg font-bold text-amber-950 mt-1"
+            data-testid="summary-player-name"
+          >
+            {t.wellDonePlayer(playerName)}
+          </p>
+          <p className="text-sm font-semibold text-amber-950/85 mt-0.5">{encouragement}</p>
         </div>
 
         {/* Summary Metrics */}
@@ -114,15 +124,27 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
             {t.excavatedSummary(totalBlocks)}
           </p>
 
-          <button
-            type="button"
-            onClick={() => onRestart()}
-            className="w-full min-h-[54px] rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:translate-y-0.5 text-white font-bold text-lg shadow-[0_4px_0_#047857] transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            <RotateCcw className="w-5 h-5" />
-            <span>{t.playAgain}</span>
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => onRestart()}
+              className="w-full min-h-[54px] rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:translate-y-0.5 text-white font-bold text-lg shadow-[0_4px_0_#047857] transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              <RotateCcw className="w-5 h-5 shrink-0" />
+              <span>{t.playAgain}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onExit}
+              className="w-full min-h-[54px] rounded-2xl bg-stone-200 hover:bg-stone-300 active:translate-y-0.5 text-stone-800 font-bold text-lg shadow-[0_4px_0_#a8a29e] transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              <LogOut className="w-5 h-5 shrink-0" />
+              <span>{t.exit}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

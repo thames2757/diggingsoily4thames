@@ -21,7 +21,7 @@ export interface SoilBlock {
   textureSeed: number;
 }
 
-export type GameStatus = 'PLAYING' | 'DISCOVERING' | 'QUESTION' | 'GAME_OVER';
+export type GameStatus = 'PLAYING' | 'DISCOVERING' | 'QUESTION' | 'GAME_OVER' | 'EXITED';
 
 export interface BurstParticle {
   id: string;

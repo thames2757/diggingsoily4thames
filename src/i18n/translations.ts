@@ -65,6 +65,19 @@ export interface Translations {
   incorrectPointsLabel: string;
   excavatedSummary: (total: number) => string;
   playAgain: string;
+  exit: string;
+  thanksForPlaying: string;
+  exitSubtitle: string;
+  startGame: string;
+  playerDashboard: string;
+  playerNameLabel: string;
+  playerNamePlaceholder: string;
+  clearNameAria: string;
+  defaultPlayerName: string;
+  bestScore: string;
+  gamesPlayed: string;
+  playerGreeting: (name: string) => string;
+  wellDonePlayer: (name: string) => string;
 }
 
 export const TRANSLATIONS: Record<LanguageCode, Translations> = {
@@ -137,6 +150,19 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
     incorrectPointsLabel: 'Incorrect (-1)',
     excavatedSummary: (total) => `You excavated all ${total} soil blocks across the mine!`,
     playAgain: 'Play Again',
+    exit: 'Exit',
+    thanksForPlaying: 'Thanks for Playing!',
+    exitSubtitle: 'Ready to dig for more sparkling diamonds?',
+    startGame: 'Start Game',
+    playerDashboard: 'Player Dashboard',
+    playerNameLabel: 'Player Name',
+    playerNamePlaceholder: 'Write your name...',
+    clearNameAria: 'Clear player name',
+    defaultPlayerName: 'Explorer',
+    bestScore: 'Best Score',
+    gamesPlayed: 'Games Completed',
+    playerGreeting: (name) => `Playing as ${name}`,
+    wellDonePlayer: (name) => `Great job, ${name}!`,
   },
   th: {
     subtitle: 'ขุดดิน · ค้นหาเพชรระยิบระยับ · ตอบคำถามคณิตศาสตร์เพื่อสะสมคะแนน!',
@@ -207,6 +233,19 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
     incorrectPointsLabel: 'ตอบผิด (-1)',
     excavatedSummary: (total) => `คุณขุดบล็อกดินครบทั้ง ${total} ช่องในเหมืองแล้ว!`,
     playAgain: 'เล่นอีกครั้ง',
+    exit: 'ออก',
+    thanksForPlaying: 'ขอบคุณที่ร่วมสนุก!',
+    exitSubtitle: 'พร้อมกลับไปขุดหาเพชรระยิบระยับต่อหรือยัง?',
+    startGame: 'เริ่มเกม',
+    playerDashboard: 'กระดานผู้เล่น',
+    playerNameLabel: 'ชื่อผู้เล่น',
+    playerNamePlaceholder: 'พิมพ์ชื่อของคุณ...',
+    clearNameAria: 'ล้างชื่อผู้เล่น',
+    defaultPlayerName: 'นักสำรวจ',
+    bestScore: 'คะแนนสูงสุด',
+    gamesPlayed: 'เกมที่เล่นจบ',
+    playerGreeting: (name) => `ผู้เล่น: ${name}`,
+    wellDonePlayer: (name) => `เก่งมาก ${name}!`,
   },
   zh: {
     subtitle: '挖掘泥土 · 寻找闪亮钻石 · 解答数学题赢取积分！',
@@ -277,6 +316,19 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
     incorrectPointsLabel: '答错 (-1)',
     excavatedSummary: (total) => `你已经挖完了矿洞里的全部 ${total} 个土块！`,
     playAgain: '再玩一次',
+    exit: '退出',
+    thanksForPlaying: '感谢游玩！',
+    exitSubtitle: '准备好继续挖掘闪亮的钻石了吗？',
+    startGame: '开始游戏',
+    playerDashboard: '玩家面板',
+    playerNameLabel: '玩家姓名',
+    playerNamePlaceholder: '输入你的名字...',
+    clearNameAria: '清除玩家姓名',
+    defaultPlayerName: '探险家',
+    bestScore: '最高分',
+    gamesPlayed: '完成局数',
+    playerGreeting: (name) => `当前玩家：${name}`,
+    wellDonePlayer: (name) => `干得好，${name}！`,
   },
   ja: {
     subtitle: '土を掘って · キラキラのダイヤを見つけて · 算数クイズで得点しよう！',
@@ -347,6 +399,19 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
     incorrectPointsLabel: '不正解 (-1)',
     excavatedSummary: (total) => `鉱山の全 ${total} 個の土ブロックを掘り切りました！`,
     playAgain: 'もう一度遊ぶ',
+    exit: '終了',
+    thanksForPlaying: '遊んでくれてありがとう！',
+    exitSubtitle: 'またキラキラのダイヤを掘りに行こう！',
+    startGame: 'ゲームを始める',
+    playerDashboard: 'プレイヤーダッシュボード',
+    playerNameLabel: 'プレイヤー名',
+    playerNamePlaceholder: '名前を入力...',
+    clearNameAria: 'プレイヤー名をクリア',
+    defaultPlayerName: '探検家',
+    bestScore: 'ベストスコア',
+    gamesPlayed: 'クリア回数',
+    playerGreeting: (name) => `プレイヤー: ${name}`,
+    wellDonePlayer: (name) => `よくできました、${name}さん！`,
   },
   es: {
     subtitle: 'Cava la tierra · Encuentra diamantes brillantes · ¡Resuelve mates para sumar!',
@@ -417,6 +482,19 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
     incorrectPointsLabel: 'Incorrectas (-1)',
     excavatedSummary: (total) => `¡Excavaste los ${total} bloques de tierra de la mina!`,
     playAgain: 'Jugar de Nuevo',
+    exit: 'Salir',
+    thanksForPlaying: '¡Gracias por Jugar!',
+    exitSubtitle: '¿Listo para cavar en busca de más diamantes?',
+    startGame: 'Comenzar Juego',
+    playerDashboard: 'Panel del Jugador',
+    playerNameLabel: 'Nombre del Jugador',
+    playerNamePlaceholder: 'Escribe tu nombre...',
+    clearNameAria: 'Borrar nombre del jugador',
+    defaultPlayerName: 'Explorador',
+    bestScore: 'Mejor Puntuación',
+    gamesPlayed: 'Partidas Completadas',
+    playerGreeting: (name) => `Jugando como ${name}`,
+    wellDonePlayer: (name) => `¡Buen trabajo, ${name}!`,
   },
   fr: {
     subtitle: 'Creuse la terre · Trouve des diamants étincelants · Résous des maths !',
@@ -487,6 +565,19 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
     incorrectPointsLabel: 'Erreurs (-1)',
     excavatedSummary: (total) => `Tu as creusé les ${total} blocs de terre de la mine !`,
     playAgain: 'Rejouer',
+    exit: 'Quitter',
+    thanksForPlaying: 'Merci d’avoir joué !',
+    exitSubtitle: 'Prêt à creuser pour trouver plus de diamants ?',
+    startGame: 'Commencer',
+    playerDashboard: 'Tableau du Joueur',
+    playerNameLabel: 'Nom du Joueur',
+    playerNamePlaceholder: 'Écris ton prénom...',
+    clearNameAria: 'Effacer le nom du joueur',
+    defaultPlayerName: 'Explorateur',
+    bestScore: 'Meilleur Score',
+    gamesPlayed: 'Parties Terminées',
+    playerGreeting: (name) => `Joueur : ${name}`,
+    wellDonePlayer: (name) => `Bravo, ${name} !`,
   },
   id: {
     subtitle: 'Gali tanah · Temukan berlian berkilau · Jawab soal matematika untuk poin!',
@@ -557,5 +648,18 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
     incorrectPointsLabel: 'Salah (-1)',
     excavatedSummary: (total) => `Kamu telah menggali semua ${total} balok tanah di tambang!`,
     playAgain: 'Main Lagi',
+    exit: 'Keluar',
+    thanksForPlaying: 'Terima Kasih Sudah Bermain!',
+    exitSubtitle: 'Siap menggali untuk mencari lebih banyak berlian berkilau?',
+    startGame: 'Mulai Bermain',
+    playerDashboard: 'Dasbor Pemain',
+    playerNameLabel: 'Nama Pemain',
+    playerNamePlaceholder: 'Tulis namamu...',
+    clearNameAria: 'Hapus nama pemain',
+    defaultPlayerName: 'Penjelajah',
+    bestScore: 'Skor Terbaik',
+    gamesPlayed: 'Permainan Selesai',
+    playerGreeting: (name) => `Bermain sebagai ${name}`,
+    wellDonePlayer: (name) => `Kerja bagus, ${name}!`,
   },
 };
