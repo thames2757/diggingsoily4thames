@@ -1,5 +1,6 @@
 import React from 'react';
 import { RotateCcw, Trophy } from 'lucide-react';
+import { Translations } from '../i18n/translations';
 import { DifficultyLevel } from '../types/game';
 import { DiamondIcon } from './DiamondIcon';
 
@@ -11,14 +12,9 @@ interface GameSummaryModalProps {
   correctCount: number;
   incorrectCount: number;
   totalBlocks: number;
+  t: Translations;
   onRestart: (nextLevel?: DifficultyLevel) => void;
 }
-
-const LEVEL_NAMES: Record<DifficultyLevel, string> = {
-  easy: 'Easy (Addition)',
-  medium: 'Medium (Subtraction)',
-  hard: 'Hard (Multiplication & Division)',
-};
 
 export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
   level,
@@ -28,18 +24,19 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
   correctCount,
   incorrectCount,
   totalBlocks,
+  t,
   onRestart,
 }) => {
   const totalAnswered = correctCount + incorrectCount;
   const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
 
-  let encouragement = 'Great digging, Explorer!';
+  let encouragement = t.encouragements.default;
   if (accuracy === 100 && totalAnswered > 0) {
-    encouragement = 'Perfect Math Master!';
+    encouragement = t.encouragements.perfect;
   } else if (accuracy >= 75) {
-    encouragement = 'Super Treasure Hunter!';
+    encouragement = t.encouragements.great;
   } else if (accuracy >= 50) {
-    encouragement = 'Awesome Effort, Miner!';
+    encouragement = t.encouragements.good;
   }
 
   return (
@@ -60,7 +57,7 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
             className="text-3xl font-bold leading-tight"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            All Soil Dug!
+            {t.allSoilDug}
           </h2>
           <p className="text-base font-bold text-amber-950 mt-1">{encouragement}</p>
         </div>
@@ -68,8 +65,10 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
         {/* Summary Metrics */}
         <div className="p-6">
           <div className="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 text-center mb-4">
-            <p className="text-xs font-bold text-sky-700 mb-0.5">{LEVEL_NAMES[level]}</p>
-            <p className="text-sm font-bold text-sky-800">Final Score</p>
+            <p className="text-xs font-bold text-sky-700 mb-0.5">
+              {t.levels[level].summaryName}
+            </p>
+            <p className="text-sm font-bold text-sky-800">{t.finalScore}</p>
             <p
               className="text-5xl font-bold text-sky-600 tabular-nums mt-1"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -82,7 +81,7 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
             <div className="rounded-2xl bg-stone-100 border border-stone-200 p-3.5 flex items-center gap-3">
               <DiamondIcon className="w-9 h-9 shrink-0" animateSparkles={false} />
               <div>
-                <p className="text-xs font-semibold text-stone-600">Diamonds</p>
+                <p className="text-xs font-semibold text-stone-600">{t.diamonds}</p>
                 <p className="text-xl font-bold font-mono tabular-nums text-stone-900">
                   {diamondsFound}/{totalDiamonds}
                 </p>
@@ -90,21 +89,21 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
             </div>
 
             <div className="rounded-2xl bg-stone-100 border border-stone-200 p-3.5">
-              <p className="text-xs font-semibold text-stone-600">Accuracy</p>
+              <p className="text-xs font-semibold text-stone-600">{t.accuracy}</p>
               <p className="text-xl font-bold font-mono tabular-nums text-stone-900 mt-0.5">
                 {accuracy}%
               </p>
             </div>
 
             <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
-              <p className="text-xs font-semibold text-emerald-800">Correct (+2)</p>
+              <p className="text-xs font-semibold text-emerald-800">{t.correctPointsLabel}</p>
               <p className="text-xl font-bold font-mono tabular-nums text-emerald-700 mt-0.5">
                 {correctCount}
               </p>
             </div>
 
             <div className="rounded-2xl bg-rose-50 border border-rose-200 p-3.5">
-              <p className="text-xs font-semibold text-rose-800">Incorrect (-1)</p>
+              <p className="text-xs font-semibold text-rose-800">{t.incorrectPointsLabel}</p>
               <p className="text-xl font-bold font-mono tabular-nums text-rose-700 mt-0.5">
                 {incorrectCount}
               </p>
@@ -112,7 +111,7 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
           </div>
 
           <p className="text-center text-sm text-stone-600 font-medium mb-4">
-            You excavated all {totalBlocks} soil blocks across the mine!
+            {t.excavatedSummary(totalBlocks)}
           </p>
 
           <button
@@ -122,7 +121,7 @@ export const GameSummaryModal: React.FC<GameSummaryModalProps> = ({
             style={{ fontFamily: 'var(--font-display)' }}
           >
             <RotateCcw className="w-5 h-5" />
-            <span>Play Again</span>
+            <span>{t.playAgain}</span>
           </button>
         </div>
       </div>

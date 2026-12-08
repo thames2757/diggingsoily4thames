@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CheckCircle2,
+  Languages,
   Pickaxe,
   RotateCcw,
   Volume2,
@@ -12,6 +13,11 @@ import { GameSummaryModal } from './components/GameSummaryModal';
 import { MathModal } from './components/MathModal';
 import { SoilTile } from './components/SoilTile';
 import {
+  LANGUAGE_OPTIONS,
+  LanguageCode,
+  TRANSLATIONS,
+} from './i18n/translations';
+import {
   BurstParticle,
   DifficultyLevel,
   GameStatus,
@@ -21,36 +27,29 @@ import {
 import { generateMathQuestion } from './utils/mathGenerator';
 import { soundEngine } from './utils/sound';
 
-const LEVEL_OPTIONS: {
+const LEVEL_STYLES: {
   id: DifficultyLevel;
-  label: string;
-  topic: string;
   activeClass: string;
 }[] = [
   {
     id: 'easy',
-    label: 'Easy',
-    topic: 'Addition (+)',
     activeClass: 'bg-emerald-500 text-white border-emerald-300 shadow-[0_3px_0_#047857]',
   },
   {
     id: 'medium',
-    label: 'Medium',
-    topic: 'Subtraction (−)',
     activeClass: 'bg-amber-400 text-stone-950 border-amber-200 shadow-[0_3px_0_#b45309]',
   },
   {
     id: 'hard',
-    label: 'Hard',
-    topic: 'Multiply & Divide (× ÷)',
     activeClass: 'bg-rose-500 text-white border-rose-300 shadow-[0_3px_0_#be123c]',
   },
 ];
 
-const GRID_ROWS = 6;
-const GRID_COLS = 6;
+const GRID_ROWS = 5;
+const GRID_COLS = 8;
 const TOTAL_BLOCKS = GRID_ROWS * GRID_COLS;
 const TOTAL_DIAMONDS = 12;
+const LANGUAGE_STORAGE_KEY = 'digging_soil_lang';
 
 const LAYER_COLORS = [
   '#A46936',
@@ -60,6 +59,18 @@ const LAYER_COLORS = [
   '#592F14',
   '#47240F',
 ];
+
+function getInitialLanguage(): LanguageCode {
+  try {
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY) as LanguageCode | null;
+    if (saved && saved in TRANSLATIONS) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'en';
+}
 
 function createBoard(): SoilBlock[] {
   // Shuffle indices 0..TOTAL_BLOCKS-1 to place diamonds randomly
@@ -89,6 +100,7 @@ function createBoard(): SoilBlock[] {
 }
 
 export default function App() {
+  const [language, setLanguage] = useState<LanguageCode>(() => getInitialLanguage());
   const [level, setLevel] = useState<DifficultyLevel>('easy');
   const [blocks, setBlocks] = useState<SoilBlock[]>(() => createBoard());
   const [status, setStatus] = useState<GameStatus>('PLAYING');
@@ -105,9 +117,19 @@ export default function App() {
   );
 
   const timersRef = useRef<number[]>([]);
+  const t = TRANSLATIONS[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [language]);
 
   const clearPendingTimers = useCallback(() => {
-    timersRef.current.forEach((t) => window.clearTimeout(t));
+    timersRef.current.forEach((tId) => window.clearTimeout(tId));
     timersRef.current = [];
   }, []);
 
@@ -147,7 +169,6 @@ export default function App() {
     if (nextLevel === level || status === 'DISCOVERING' || status === 'QUESTION') {
       return;
     }
-    // If no soil has been dug yet, switch seamlessly; otherwise start a fresh round for the new level
     if (dugCount === 0 && status === 'PLAYING') {
       setLevel(nextLevel);
     } else {
@@ -278,14 +299,30 @@ export default function App() {
               >
                 DIGGING SOIL Y4 THAMES
               </h1>
-              <p className="text-xs sm:text-sm font-bold text-sky-900 mt-1">
-                Dig the earth · Find sparkling diamonds · Solve math to score!
-              </p>
+              <p className="text-xs sm:text-sm font-bold text-sky-900 mt-1">{t.subtitle}</p>
             </div>
           </div>
 
-          {/* Action Buttons: Sound Toggle & Restart */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Action Controls: Language Switcher, Sound Toggle & Restart */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <label className="relative flex items-center min-h-[44px] rounded-xl bg-white border-2 border-sky-700/30 shadow-[0_3px_0_#0369a1] px-3 py-1.5 text-sky-950 font-bold text-sm cursor-pointer focus-within:ring-3 focus-within:ring-sky-900">
+              <Languages className="w-4 h-4 text-sky-600 shrink-0 mr-1.5" aria-hidden="true" />
+              <span className="sr-only">{t.languageLabel}</span>
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as LanguageCode)}
+                aria-label={t.languageLabel}
+                data-testid="language-select"
+                className="bg-transparent font-bold text-sky-950 focus:outline-none cursor-pointer pr-1"
+              >
+                {LANGUAGE_OPTIONS.map((opt) => (
+                  <option key={opt.code} value={opt.code} className="text-stone-900 bg-white">
+                    {opt.nativeLabel}
+                  </option>
+                ))}
+              </select>
+            </label>
+
             <button
               type="button"
               onClick={handleToggleSound}
@@ -301,7 +338,7 @@ export default function App() {
               ) : (
                 <VolumeX className="w-4 h-4 text-sky-900 shrink-0" />
               )}
-              <span>{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
+              <span>{soundEnabled ? t.soundOn : t.soundOff}</span>
             </button>
 
             <button
@@ -310,7 +347,7 @@ export default function App() {
               className="min-h-[44px] px-4 py-2 rounded-xl font-bold text-sm bg-amber-400 hover:bg-amber-300 text-stone-950 border-2 border-amber-700/40 shadow-[0_3px_0_#b45309] active:translate-y-0.5 transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-stone-900"
             >
               <RotateCcw className="w-4 h-4 shrink-0" />
-              <span>Restart</span>
+              <span>{t.restart}</span>
             </button>
           </div>
         </div>
@@ -329,7 +366,7 @@ export default function App() {
           {/* Current Score */}
           <div className="relative rounded-2xl bg-[#2E1D12] border-2 border-[#5C3A23] px-4 py-3 flex items-center justify-between shadow-md">
             <div>
-              <p className="text-xs font-bold text-amber-200/80">Score</p>
+              <p className="text-xs font-bold text-amber-200/80">{t.score}</p>
               <p
                 className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-amber-300 leading-tight"
                 data-testid="score-value"
@@ -358,7 +395,7 @@ export default function App() {
           {/* Diamonds Discovered */}
           <div className="rounded-2xl bg-[#2E1D12] border-2 border-[#5C3A23] px-4 py-3 flex items-center justify-between shadow-md">
             <div>
-              <p className="text-xs font-bold text-sky-200/80">Diamonds</p>
+              <p className="text-xs font-bold text-sky-200/80">{t.diamonds}</p>
               <p
                 className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-sky-300 leading-tight"
                 data-testid="diamonds-value"
@@ -373,7 +410,7 @@ export default function App() {
           {/* Correct Answers */}
           <div className="rounded-2xl bg-[#2E1D12] border-2 border-[#5C3A23] px-4 py-3 flex items-center justify-between shadow-md">
             <div>
-              <p className="text-xs font-bold text-emerald-200/80">Correct</p>
+              <p className="text-xs font-bold text-emerald-200/80">{t.correct}</p>
               <p
                 className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-emerald-400 leading-tight"
                 data-testid="correct-value"
@@ -389,7 +426,7 @@ export default function App() {
           {/* Incorrect Answers */}
           <div className="rounded-2xl bg-[#2E1D12] border-2 border-[#5C3A23] px-4 py-3 flex items-center justify-between shadow-md">
             <div>
-              <p className="text-xs font-bold text-rose-200/80">Incorrect</p>
+              <p className="text-xs font-bold text-rose-200/80">{t.incorrect}</p>
               <p
                 className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-rose-400 leading-tight"
                 data-testid="incorrect-value"
@@ -405,17 +442,18 @@ export default function App() {
 
         {/* Level Selector */}
         <section
-          aria-label="Choose difficulty level"
+          aria-label={t.chooseLevel}
           className="rounded-2xl bg-[#2E1D12] border-2 border-[#5C3A23] p-2.5 sm:p-3 shadow-md"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <span className="text-xs sm:text-sm font-bold text-amber-100/90 px-1 whitespace-nowrap">
-              Choose Level:
+              {t.chooseLevel}
             </span>
             <div className="grid grid-cols-3 gap-2 flex-1 max-w-2xl">
-              {LEVEL_OPTIONS.map((option) => {
+              {LEVEL_STYLES.map((option) => {
                 const isActive = level === option.id;
                 const isDisabled = status === 'DISCOVERING' || status === 'QUESTION';
+                const levelCopy = t.levels[option.id];
                 return (
                   <button
                     key={option.id}
@@ -435,14 +473,14 @@ export default function App() {
                       className="text-sm sm:text-base font-bold leading-tight whitespace-nowrap"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
-                      {option.label}
+                      {levelCopy.label}
                     </span>
                     <span
                       className={`text-[11px] sm:text-xs font-semibold leading-tight truncate ${
                         isActive ? 'opacity-95' : 'text-amber-200/65'
                       }`}
                     >
-                      {option.topic}
+                      {levelCopy.topic}
                     </span>
                   </button>
                 );
@@ -454,25 +492,26 @@ export default function App() {
         {/* Excavating Board Container */}
         <section
           aria-label="Underground digging grid"
-          className="rounded-3xl bg-[#26170E] border-4 border-[#4A2E1B] p-3 sm:p-5 shadow-2xl flex flex-col items-center"
+          className="rounded-3xl bg-[#26170E] border-4 border-[#4A2E1B] p-2.5 sm:p-5 shadow-2xl flex flex-col items-center"
         >
           {/* Progress & Guidance Bar */}
-          <div className="w-full max-w-[540px] flex flex-wrap items-center justify-between gap-2 mb-3.5 px-1">
+          <div className="w-full max-w-[680px] flex flex-wrap items-center justify-between gap-2 mb-3.5 px-1">
             <p className="text-sm font-semibold text-amber-100/90">
               {status === 'PLAYING'
-                ? 'Click or tap any soil block to dig!'
+                ? t.promptPlay
                 : status === 'GAME_OVER'
-                ? 'All soil excavated!'
-                : 'Diamond found! Solve the math question to keep digging.'}
+                ? t.promptDone
+                : t.promptDiamond}
             </p>
             <p className="text-xs sm:text-sm font-mono font-bold tabular-nums text-amber-300/90 whitespace-nowrap">
-              {blocksRemaining} {blocksRemaining === 1 ? 'block' : 'blocks'} left
+              {blocksRemaining}{' '}
+              {blocksRemaining === 1 ? t.blockLeftSingular : t.blockLeftPlural}
             </p>
           </div>
 
-          {/* 6x6 Soil Layers Grid */}
+          {/* 5x8 Soil Layers Grid (40 blocks, 12 diamonds) */}
           <div
-            className={`w-full max-w-[540px] grid grid-cols-6 gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-2xl bg-[#160D07] border-2 border-[#3B2314] transition-opacity duration-200 ${
+            className={`w-full max-w-[680px] grid grid-cols-8 gap-1 sm:gap-2 p-1.5 sm:p-3 rounded-2xl bg-[#160D07] border-2 border-[#3B2314] transition-opacity duration-200 ${
               isDiggingPaused && status !== 'DISCOVERING' ? 'opacity-75' : 'opacity-100'
             }`}
           >
@@ -487,6 +526,7 @@ export default function App() {
                   disabled={isDiggingPaused}
                   isDiscovering={discoveringBlockId === block.id}
                   particles={tileParticles}
+                  t={t}
                   onDig={handleDigBlock}
                 />
               );
@@ -494,12 +534,12 @@ export default function App() {
           </div>
 
           {/* Quick Rules Legend */}
-          <div className="w-full max-w-[540px] mt-3.5 pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs sm:text-sm font-semibold text-amber-200/80">
-            <span>Correct Answer: +2 pts</span>
+          <div className="w-full max-w-[680px] mt-3.5 pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs sm:text-sm font-semibold text-amber-200/80">
+            <span>{t.legendCorrect}</span>
             <span aria-hidden="true">·</span>
-            <span>Wrong Answer: -1 pt (min 0)</span>
+            <span>{t.legendWrong}</span>
             <span aria-hidden="true">·</span>
-            <span>Dig all {TOTAL_BLOCKS} blocks to finish</span>
+            <span>{t.legendFinish(TOTAL_BLOCKS)}</span>
           </div>
         </section>
       </main>
@@ -508,6 +548,7 @@ export default function App() {
       {status === 'QUESTION' && activeQuestion && (
         <MathModal
           question={activeQuestion}
+          t={t}
           onAnswerSubmitted={handleAnswerSubmitted}
           onContinue={handleContinueDigging}
         />
@@ -523,6 +564,7 @@ export default function App() {
           correctCount={correctCount}
           incorrectCount={incorrectCount}
           totalBlocks={TOTAL_BLOCKS}
+          t={t}
           onRestart={handleRestart}
         />
       )}

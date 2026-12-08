@@ -56,8 +56,23 @@ export function generateMathQuestion(
 
   switch (operation) {
     case 'addition': {
-      const a = randomInt(6, 48);
-      const b = randomInt(4, 39);
+      // Easy level: Ones and Tens addition (operands and sum stay within 1..99, no hundreds)
+      const mode = randomInt(0, 2);
+      let a = 0;
+      let b = 0;
+      if (mode === 0) {
+        // Ones + Ones (1-digit + 1-digit)
+        a = randomInt(2, 9);
+        b = randomInt(2, 9);
+      } else if (mode === 1) {
+        // Tens & Ones + Ones (e.g. 24 + 5)
+        a = randomInt(10, 89);
+        b = randomInt(1, Math.min(9, 99 - a));
+      } else {
+        // Tens & Ones + Tens & Ones (sum <= 99)
+        a = randomInt(10, 79);
+        b = randomInt(10, 99 - a);
+      }
       correctAnswer = a + b;
       expression = `${a} + ${b}`;
       break;

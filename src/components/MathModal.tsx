@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Clock, XCircle } from 'lucide-react';
+import { Translations } from '../i18n/translations';
 import { MathQuestion } from '../types/game';
 import { DiamondIcon } from './DiamondIcon';
 
 interface MathModalProps {
   question: MathQuestion;
+  t: Translations;
   onAnswerSubmitted: (isCorrect: boolean) => void;
   onContinue: () => void;
 }
@@ -12,15 +14,9 @@ interface MathModalProps {
 const QUESTION_DURATION_SECONDS = 20;
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
-const OPERATION_LABELS: Record<MathQuestion['operation'], string> = {
-  addition: 'Addition',
-  subtraction: 'Subtraction',
-  multiplication: 'Multiplication',
-  division: 'Division',
-};
-
 export const MathModal: React.FC<MathModalProps> = ({
   question,
+  t,
   onAnswerSubmitted,
   onContinue,
 }) => {
@@ -120,18 +116,16 @@ export const MathModal: React.FC<MathModalProps> = ({
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-bold tracking-wide text-sky-100">
-              {OPERATION_LABELS[question.operation]} Challenge
+              {t.operations[question.operation]} · {t.challengeSuffix}
             </p>
             <h2
               id="math-modal-title"
               className="text-2xl font-bold leading-tight"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              Diamond Discovered!
+              {t.diamondDiscovered}
             </h2>
-            <p className="text-sm text-sky-100 mt-0.5">
-              Answer correctly for <span className="font-bold text-amber-200">+2 points</span>
-            </p>
+            <p className="text-sm text-sky-100 mt-0.5">{t.answerForPoints}</p>
           </div>
         </div>
 
@@ -146,12 +140,12 @@ export const MathModal: React.FC<MathModalProps> = ({
               <Clock className="w-4 h-4 shrink-0" />
               <span>
                 {timedOut
-                  ? "Time's Up"
+                  ? t.timesUp
                   : isLocked
-                  ? 'Answered'
+                  ? t.answered
                   : isLowTime
-                  ? 'Hurry!'
-                  : 'Question Timer'}
+                  ? t.hurry
+                  : t.questionTimer}
               </span>
             </span>
             <span
@@ -176,9 +170,7 @@ export const MathModal: React.FC<MathModalProps> = ({
         {/* Question Prompt Body */}
         <div className="p-6 pt-4">
           <div className="rounded-2xl bg-amber-50/80 border-2 border-amber-200/80 px-5 py-5 text-center mb-5">
-            <p className="text-sm font-semibold text-stone-600 mb-1">
-              What is the answer?
-            </p>
+            <p className="text-sm font-semibold text-stone-600 mb-1">{t.whatIsAnswer}</p>
             <p
               className="text-4xl sm:text-5xl font-bold text-stone-900 tabular-nums tracking-tight"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -253,17 +245,11 @@ export const MathModal: React.FC<MathModalProps> = ({
                 )}
                 <div className="text-sm font-semibold leading-snug">
                   {isCorrect ? (
-                    <span>Awesome job! You earned +2 points!</span>
+                    <span>{t.correctFeedback}</span>
                   ) : timedOut ? (
-                    <span>
-                      Time&apos;s up (-1 point). {question.expression} ={' '}
-                      <strong className="font-mono">{question.correctAnswer}</strong>.
-                    </span>
+                    <span>{t.timeoutFeedback(question.expression, question.correctAnswer)}</span>
                   ) : (
-                    <span>
-                      Not quite (-1 point). {question.expression} ={' '}
-                      <strong className="font-mono">{question.correctAnswer}</strong>.
-                    </span>
+                    <span>{t.wrongFeedback(question.expression, question.correctAnswer)}</span>
                   )}
                 </div>
               </div>
@@ -275,7 +261,7 @@ export const MathModal: React.FC<MathModalProps> = ({
                 className="w-full min-h-[52px] rounded-2xl bg-sky-500 hover:bg-sky-600 active:translate-y-0.5 text-white font-bold text-lg shadow-[0_4px_0_#0369a1] transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                <span>Keep Digging</span>
+                <span>{t.keepDigging}</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Translations } from '../i18n/translations';
 import { BurstParticle, SoilBlock } from '../types/game';
 import { DiamondIcon } from './DiamondIcon';
 
@@ -7,6 +8,7 @@ interface SoilTileProps {
   disabled: boolean;
   isDiscovering: boolean;
   particles: BurstParticle[];
+  t: Translations;
   onDig: (block: SoilBlock) => void;
 }
 
@@ -17,7 +19,6 @@ interface LayerTheme {
   pebbleLight: string;
   pebbleDark: string;
   cavernBg: string;
-  label: string;
 }
 
 const LAYER_THEMES: LayerTheme[] = [
@@ -29,7 +30,6 @@ const LAYER_THEMES: LayerTheme[] = [
     pebbleLight: '#C88D56',
     pebbleDark: '#6A3E1A',
     cavernBg: '#422814',
-    label: 'Topsoil',
   },
   {
     // Row 1: Warm Sandy Loam
@@ -39,7 +39,6 @@ const LAYER_THEMES: LayerTheme[] = [
     pebbleLight: '#B47948',
     pebbleDark: '#5B3314',
     cavernBg: '#3A2110',
-    label: 'Sandy Loam',
   },
   {
     // Row 2: Clay Soil
@@ -49,7 +48,6 @@ const LAYER_THEMES: LayerTheme[] = [
     pebbleLight: '#A36B3F',
     pebbleDark: '#4D280F',
     cavernBg: '#331C0D',
-    label: 'Clay Layer',
   },
   {
     // Row 3: Deep Umber Earth
@@ -59,7 +57,6 @@ const LAYER_THEMES: LayerTheme[] = [
     pebbleLight: '#8E5834',
     pebbleDark: '#3E1E09',
     cavernBg: '#2A160A',
-    label: 'Deep Umber',
   },
   {
     // Row 4: Dark Mineral Earth
@@ -69,7 +66,6 @@ const LAYER_THEMES: LayerTheme[] = [
     pebbleLight: '#7A4929',
     pebbleDark: '#311706',
     cavernBg: '#221108',
-    label: 'Mineral Earth',
   },
   {
     // Row 5: Deep Bedrock Soil
@@ -79,7 +75,6 @@ const LAYER_THEMES: LayerTheme[] = [
     pebbleLight: '#6A3E24',
     pebbleDark: '#241004',
     cavernBg: '#190C05',
-    label: 'Deep Bedrock',
   },
 ];
 
@@ -88,9 +83,12 @@ export const SoilTile: React.FC<SoilTileProps> = ({
   disabled,
   isDiscovering,
   particles,
+  t,
   onDig,
 }) => {
-  const theme = LAYER_THEMES[block.row % LAYER_THEMES.length];
+  const layerIdx = block.row % LAYER_THEMES.length;
+  const theme = LAYER_THEMES[layerIdx];
+  const layerName = t.layers[layerIdx] ?? t.layers[0];
   const isTopRow = block.row === 0;
 
   return (
@@ -130,7 +128,7 @@ export const SoilTile: React.FC<SoilTileProps> = ({
           type="button"
           disabled={disabled}
           onClick={() => onDig(block)}
-          aria-label={`Dig ${theme.label} block at row ${block.row + 1}, column ${block.col + 1}`}
+          aria-label={t.digTileAria(layerName, block.row + 1, block.col + 1)}
           className={`group relative w-full h-full rounded-xl overflow-hidden transition-transform duration-150 ease-out focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 ${
             disabled
               ? 'cursor-not-allowed opacity-90'
