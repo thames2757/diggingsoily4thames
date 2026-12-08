@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #1a110b;
+    color: #fefce8;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes diamond-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.04);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    transform: scale(0.4) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.15) rotate(25deg);
+    opacity: 1;
+  }
+}
+
+@keyframes diamond-discover-pop {
+  0% {
+    transform: scale(0.25) rotate(-18deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.22) rotate(6deg);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.95) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes soil-crumble-burst {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, -40px)) scale(0.25) rotate(var(--rot, 90deg));
+    opacity: 0;
+  }
+}
+
+@keyframes modal-pop-in {
+  0% {
+    transform: scale(0.88) translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes score-delta-rise {
+  0% {
+    transform: translateY(4px) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-4px) scale(1.1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-14px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes cloud-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(12px);
+  }
+}
+
+.animate-diamond-float {
+  animation: diamond-float 2.2s ease-in-out infinite;
+}
+
+.animate-sparkle-twinkle {
+  animation: sparkle-twinkle 1.4s ease-in-out infinite;
+}
+
+.animate-sparkle-twinkle-delayed {
+  animation: sparkle-twinkle 1.4s ease-in-out 0.7s infinite;
+}
+
+.animate-diamond-discover {
+  animation: diamond-discover-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-particle-burst {
+  animation: soil-crumble-burst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modal-pop-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gentle-shake {
+  animation: gentle-shake 0.32s ease-in-out;
+}
+
+.animate-score-delta {
+  animation: score-delta-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-diamond-float,
+  .animate-sparkle-twinkle,
+  .animate-sparkle-twinkle-delayed,
+  .animate-cloud-drift {
+    animation: none;
+  }
+  .animate-diamond-discover,
+  .animate-particle-burst,
+  .animate-modal-in,
+  .animate-gentle-shake,
+  .animate-score-delta {
+    animation-duration: 0.01ms;
+  }
+}
